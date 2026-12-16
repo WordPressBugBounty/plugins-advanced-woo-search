@@ -3,9 +3,9 @@ Contributors: Mihail Barinov
 Donate link: https://www.paypal.com/donate/?hosted_button_id=FDRDNZE6XAKE8
 Tags: woocommerce, search, product search, woocommerce search, live search
 Requires at least: 4.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 3.75
+Stable tag: 3.76
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -287,6 +287,10 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 [View full changelog](https://kramakit.com/guide/free-version/?utm_source=wp-repo&utm_medium=listing&utm_campaign=aws-repo)
 
+= 3.76 ( 2026-12-15 ) =
+* Update - Admin page notices
+* Fix - Registration of ajax search action hooks
+
 = 3.75 ( 2026-11-25 ) =
 * Update - Admin page notices
 * Update - Admin Premium page content
@@ -475,6 +479,3 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 = 3.33 ( 2025-05-12 ) =
 * Add - Integration for Customify theme
-
-= 3.32 ( 2025-04-28 ) =
-* Dev - Add awsNoResults js event

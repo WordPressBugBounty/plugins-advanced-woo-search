@@ -35,13 +35,10 @@ if ( ! class_exists( 'AWS_Admin_Page_Premium' ) ) :
                 echo '</ul>';
             echo '</div>';
 
-            $promo_deal = class_exists( 'AWS_Admin_Black_Friday' ) ? AWS_Admin_Black_Friday::get_card_badge() : '';
-
             echo '<div class="buy-premium-row">';
 
                 echo '<div class="buy-premium">';
                     echo '<a target="_blank" href="https://kramakit.com/plugins/advanced-woo-search/?utm_source=plugin&utm_medium=settings-tab&utm_campaign=aws-pro-plugin">';
-                        echo $promo_deal;
                         echo '<span class="desc">' . __( 'Upgrade to the', 'advanced-woo-search' ) . '<b> ' . __( 'Premium plugin version', 'advanced-woo-search' ) . '</b><br>' . __( 'to have all available features!', 'advanced-woo-search' ) . '</span>';
                         echo '<ul>';
                             echo '<li>' . __( '30-day money back guarantee', 'advanced-woo-search' ) . '</li>';
@@ -52,7 +49,6 @@ if ( ! class_exists( 'AWS_Admin_Page_Premium' ) ) :
 
                 echo '<div class="buy-premium buy-bundle">';
                     echo '<a href="https://kramakit.com/plugins/bundle/?utm_source=plugin&utm_medium=premium-tab&utm_campaign=aws-pro-plugin" target="_blank">';
-                        echo $promo_deal;
                         echo '<span class="desc">' . esc_html__( 'OR get the', 'advanced-woo-search' ) . '<b> ' . esc_html__( 'KramaKit Bundle', 'advanced-woo-search' ) . '</b><br>' . esc_html__( 'and save 30% on all our plugins!', 'advanced-woo-search' ) . '</span>';
                         echo '<ul>';
                             echo '<li>' . esc_html__( 'All 3 plugins', 'advanced-woo-search' ) . '</li>';

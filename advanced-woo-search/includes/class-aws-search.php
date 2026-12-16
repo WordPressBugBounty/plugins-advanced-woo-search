@@ -49,12 +49,12 @@ if ( ! class_exists( 'AWS_Search' ) ) :
 
             $this->data['settings'] = get_option( 'aws_settings' );
 
-            if ( isset( $_REQUEST['wc-ajax'] ) ) {
-                add_action( 'wc_ajax_aws_action', array( $this, 'action_callback' ) );
-            } else {
-                add_action( 'wp_ajax_aws_action', array( $this, 'action_callback' ) );
-                add_action( 'wp_ajax_nopriv_aws_action', array( $this, 'action_callback' ) );
-            }
+            // all three hooks are registered unconditionally: 'wp_ajax_*' only fires on admin-ajax.php and 'wc_ajax_aws_action' only on wc-ajax requests
+            // WC_AJAX dispatches by $_GET['wc-ajax'] and by the 'wc-ajax' query var, so choosing the hook by $_REQUEST['wc-ajax'] left no callback attached
+            // whenever request_order excluded 'G', something rebuilt $_REQUEST, or the query var was set outside $_GET - WC then returned an empty 200 response
+            add_action( 'wc_ajax_aws_action', array( $this, 'action_callback' ) );
+            add_action( 'wp_ajax_aws_action', array( $this, 'action_callback' ) );
+            add_action( 'wp_ajax_nopriv_aws_action', array( $this, 'action_callback' ) );
 
         }
         
