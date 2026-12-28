@@ -23,6 +23,11 @@ if ( ! class_exists( 'AWS_Admin_Notices' ) ) :
         protected static $_instance = null;
 
         /**
+         * @var bool Is any other plugin notice displayed on the current page
+         */
+        private $is_other_notice = false;
+
+        /**
          * Main AWS_Admin_Notices Instance
          *
          * Ensures only one instance of AWS_Admin_Notices is loaded or can be loaded.
@@ -59,6 +64,10 @@ if ( ! class_exists( 'AWS_Admin_Notices' ) ) :
 
             // Plugins integration notice
             add_action( 'admin_notices', array( $this, 'plugins_integration_notice' ), 1 );
+
+            // Review notice
+            add_action( 'admin_notices', array( $this, 'review_notice' ), 3 );
+            add_action( 'wp_ajax_aws-reviewNotice', array( $this, 'hide_review_notice' ) );
 
             // Hide notices
             add_action( 'admin_init', array( $this, 'hide_notices' ) );
@@ -185,10 +194,158 @@ if ( ! class_exists( 'AWS_Admin_Notices' ) ) :
 
                 echo $html;
 
+                $this->is_other_notice = true;
+
             }
 
         }
-        
+
+        /*
+         * Ask for a plugin review
+         */
+        public function review_notice() {
+
+            if ( $this->is_other_notice || ! $this->is_review_notice_page() || ! $this->is_review_notice_time() ) {
+                return;
+            }
+
+            // Wait until the products index is completed. Version is saved only at the end of the indexing
+            if ( ! AWS()->option_vars->get_reindex_version() ) {
+                return;
+            }
+
+            // Show only one review notice at a time if Advanced Woo Labels is also used
+            if ( did_action( 'awl_review_notice_displayed' ) ) {
+                return;
+            }
+
+            $review_url = 'https://wordpress.org/support/plugin/advanced-woo-search/reviews/#new-post';
+            $contact_url = 'https://kramakit.com/contact/?utm_source=wp-plugin&utm_medium=review_notice&utm_campaign=aws-help';
+
+            /* translators: 1: plugin name, 2: period of time, e.g. "3 months" */
+            $message = sprintf( esc_html__( 'Hi! You have been using %1$s for over %2$s now, awesome!', 'advanced-woo-search' ), '<strong>Advanced Woo Search</strong>', esc_html( $this->get_usage_period() ) );
+
+            $message .= ' ' . esc_html__( 'If you have a moment, please consider leaving a review on WordPress.org. It helps other store owners find the plugin and helps us keep improving it.', 'advanced-woo-search' );
+
+            /* translators: 1: opening link tag, 2: closing link tag */
+            $message .= ' ' . sprintf( esc_html__( 'If you have any questions or feedback, send us a %1$smessage%2$s.', 'advanced-woo-search' ), '<a href="' . esc_url( $contact_url ) . '" target="_blank" rel="noopener noreferrer">', '</a>' );
+
+            ?>
+
+            <div class="aws-review-notice notice notice-info is-dismissible" style="display:flex;align-items:flex-start;padding:16px;padding-inline-end:38px;">
+                <img src="<?php echo esc_url( AWS_URL . 'assets/img/square-logo.png' ); ?>" alt="" style="flex:none;width:64px;height:64px;margin-inline-end:20px;border-radius:3px;">
+                <div>
+                    <p style="margin:0 0 8px;padding:0;"><?php echo $message; ?></p>
+                    <p style="margin:0 0 12px;padding:0;"><em>- <?php esc_html_e( 'Michael, founder of KramaKit', 'advanced-woo-search' ); ?></em></p>
+                    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;">
+                        <a href="<?php echo esc_url( $review_url ); ?>" target="_blank" rel="noopener noreferrer" class="button button-primary" data-aws-review="hide"><?php esc_html_e( 'Leave a review', 'advanced-woo-search' ); ?></a>
+                        <span><span class="dashicons dashicons-calendar-alt" aria-hidden="true" style="margin-inline-end:4px;"></span><a href="#" role="button" data-aws-review="later"><?php esc_html_e( 'Maybe later', 'advanced-woo-search' ); ?></a></span>
+                        <span><span class="dashicons dashicons-no-alt" aria-hidden="true" style="margin-inline-end:4px;"></span><a href="#" role="button" data-aws-review="hide"><?php esc_html_e( "Don't show again", 'advanced-woo-search' ); ?></a></span>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                jQuery( function( $ ) {
+                    $( document ).on( 'click', '.aws-review-notice [data-aws-review], .aws-review-notice .notice-dismiss', function( e ) {
+                        if ( $( this ).attr( 'href' ) === '#' ) {
+                            e.preventDefault();
+                        }
+                        $.post( ajaxurl, {
+                            action: 'aws-reviewNotice',
+                            type: $( this ).data( 'aws-review' ) || 'hide',
+                            _ajax_nonce: '<?php echo esc_js( wp_create_nonce( 'aws_review_notice' ) ); ?>'
+                        } );
+                        $( '.aws-review-notice' ).fadeOut( 200 );
+                    } );
+                } );
+            </script>
+
+            <?php
+
+        }
+
+        /*
+         * Ajax hook to hide the review notice for the current user for two weeks or forever
+         */
+        public function hide_review_notice() {
+
+            check_ajax_referer( 'aws_review_notice' );
+
+            if ( ! current_user_can( AWS_Helpers::user_admin_capability() ) ) {
+                wp_send_json_error( 'Insufficient permissions.' );
+            }
+
+            $is_later = isset( $_POST['type'] ) && $_POST['type'] === 'later';
+
+            update_user_meta( get_current_user_id(), 'aws_review_notice', $is_later ? time() + 2 * WEEK_IN_SECONDS : 'hide' );
+
+            wp_send_json_success( '1' );
+
+        }
+
+        /*
+         * Check if the review notice can be displayed on the current page: dashboard, plugin settings
+         */
+        private function is_review_notice_page() {
+
+            if ( ! current_user_can( AWS_Helpers::user_admin_capability() ) ) {
+                return false;
+            }
+
+            if ( isset( $_GET['page'] ) && in_array( $_GET['page'], array( 'aws-options', 'aws-performance' ), true ) ) {
+                return true;
+            }
+
+            $screen = get_current_screen();
+
+            return $screen && $screen->id === 'dashboard';
+
+        }
+
+        /*
+         * Check that the plugin is used for two weeks and the review notice is not hidden by the current user
+         */
+        private function is_review_notice_time() {
+
+            $activation_time = (int) get_option( 'aws_activation_time' );
+
+            if ( ! $activation_time || time() < $activation_time + 2 * WEEK_IN_SECONDS ) {
+                return false;
+            }
+
+            $show_after = get_user_meta( get_current_user_id(), 'aws_review_notice', true );
+
+            return $show_after !== 'hide' && time() >= (int) $show_after;
+
+        }
+
+        /*
+         * Get for how long the plugin is used: number of full weeks, months or years
+         */
+        private function get_usage_period() {
+
+            $days = ( time() - (int) get_option( 'aws_activation_time' ) ) / DAY_IN_SECONDS;
+
+            $years = (int) floor( $days / 365.25 );
+            $months = (int) floor( $days / 30.44 );
+            $weeks = (int) floor( $days / 7 );
+
+            if ( $years ) {
+                /* translators: %s: number of years */
+                return sprintf( $years > 1 ? __( '%s years', 'advanced-woo-search' ) : __( '%s year', 'advanced-woo-search' ), number_format_i18n( $years ) );
+            }
+
+            if ( $months ) {
+                /* translators: %s: number of months */
+                return sprintf( $months > 1 ? __( '%s months', 'advanced-woo-search' ) : __( '%s month', 'advanced-woo-search' ), number_format_i18n( $months ) );
+            }
+
+            /* translators: %s: number of weeks */
+            return sprintf( __( '%s weeks', 'advanced-woo-search' ), number_format_i18n( $weeks ) );
+
+        }
+
         /*
          * Add welcome notice
          */
@@ -210,6 +367,8 @@ if ( ! class_exists( 'AWS_Admin_Notices' ) ) :
 
             echo AWS_Admin_Meta_Boxes::get_welcome_notice();
 
+            $this->is_other_notice = true;
+
         }
 
         /*
@@ -227,6 +386,8 @@ if ( ! class_exists( 'AWS_Admin_Notices' ) ) :
 
             if ( isset( $_POST["index_variations"] ) || isset( $_POST["search_rule"] ) ) {
                 echo AWS_Admin_Meta_Boxes::get_reindex_notice();
+
+                $this->is_other_notice = true;
             }
 
         }

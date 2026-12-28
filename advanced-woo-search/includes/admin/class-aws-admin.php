@@ -57,6 +57,8 @@ class AWS_Admin {
 
         add_filter( 'admin_body_class', array( $this, 'admin_body_class' ) );
 
+        add_filter( 'admin_footer_text', array( $this, 'admin_footer_text' ) );
+
     }
 
     /**
@@ -201,6 +203,29 @@ class AWS_Admin {
             }
         }
         return $classes;
+    }
+
+    /*
+     * Ask for a review in the admin footer of the plugin pages, except the premium page
+     */
+    public function admin_footer_text( $text ) {
+
+        if ( isset( $_GET['page'] ) && in_array( $_GET['page'], array( 'aws-options', 'aws-performance' ), true ) ) {
+
+            $url = 'https://wordpress.org/support/plugin/advanced-woo-search/reviews/#new-post';
+
+            /* translators: %s: plugin name */
+            $question = sprintf( esc_html__( 'Love %s?', 'advanced-woo-search' ), 'Advanced Woo Search' );
+
+            /* translators: %s: five stars */
+            $request = sprintf( esc_html__( 'Please rate us %s on WordPress.org!', 'advanced-woo-search' ), '<span style="color:#ffb900;">&#9733;&#9733;&#9733;&#9733;&#9733;</span>' );
+
+            $text = '<span id="footer-thankyou">' . $question . ' <a href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer">' . $request . '</a></span>';
+
+        }
+
+        return $text;
+
     }
 
 }

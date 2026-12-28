@@ -3,14 +3,14 @@
 /*
 Plugin Name: Advanced Woo Search
 Description: Advance ajax WooCommerce product search.
-Version: 3.76
+Version: 3.77
 Author: ILLID
 Plugin URI: https://kramakit.com/
 Author URI: https://kramakit.com/
 Text Domain: advanced-woo-search
 Requires Plugins: woocommerce
 WC requires at least: 3.0.0
-WC tested up to: 11.3.0
+WC tested up to: 11.4.0
 */
 
 
@@ -88,6 +88,8 @@ final class AWS_Main {
 
 		add_filter( 'plugin_action_links', array( $this, 'add_action_link' ), 10, 2 );
 
+		add_filter( 'plugin_row_meta', array( $this, 'add_row_meta_links' ), 10, 2 );
+
 		load_plugin_textdomain( 'advanced-woo-search', false, dirname( plugin_basename( __FILE__ ) ). '/languages/' );
 
         $this->includes();
@@ -110,7 +112,7 @@ final class AWS_Main {
      */
     private function define_constants() {
 
-        $this->define( 'AWS_VERSION', '3.76' );
+        $this->define( 'AWS_VERSION', '3.77' );
 
         $this->define( 'AWS_DIR', plugin_dir_path( AWS_FILE ) );
         $this->define( 'AWS_URL', plugin_dir_url( AWS_FILE ) );
@@ -258,6 +260,21 @@ final class AWS_Main {
 
             $premium_link = '<a href="' . admin_url( 'admin.php?page=aws-options&tab=premium' ) . '">'.esc_html__( 'Premium Version', 'advanced-woo-search' ).'</a>';
             array_unshift( $links, $premium_link );
+		}
+
+		return $links;
+	}
+
+	/*
+	 * Add docs and review links to the plugin row on the Plugins page
+	 */
+	public function add_row_meta_links( $links, $file ) {
+
+		if ( $file === plugin_basename( __FILE__ ) ) {
+			$links[] = '<a href="' . esc_url( 'https://kramakit.com/guide-category/aws/?utm_source=wp-plugin&utm_medium=plugins-page&utm_campaign=docs' ) . '" target="_blank" rel="noopener noreferrer" aria-label="' . esc_attr__( 'View Advanced Woo Search documentation', 'advanced-woo-search' ) . '">' . esc_html__( 'Docs', 'advanced-woo-search' ) . '</a>';
+
+			$star = '<span class="dashicons dashicons-star-filled" aria-hidden="true" style="width:16px;height:16px;margin-right:2px;font-size:16px;line-height:1.2;color:#ffb900;"></span>';
+			$links[] = '<a href="https://wordpress.org/support/plugin/advanced-woo-search/reviews/#new-post" target="_blank" rel="noopener noreferrer">' . $star . esc_html__( 'Rate the plugin', 'advanced-woo-search' ) . '</a>';
 		}
 
 		return $links;

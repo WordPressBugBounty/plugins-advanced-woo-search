@@ -38,6 +38,7 @@ delete_option( 'aws_bf2026_offer' );
 
 delete_metadata( 'user', 0, 'aws_hide_bf2026_banner', '', true );
 delete_metadata( 'user', 0, 'aws_bf2026_page_seen', '', true );
+delete_metadata( 'user', 0, 'aws_review_notice', '', true );
 
 if ( ! aws_is_plugin_installed( 'advanced-woo-search-pro/advanced-woo-search-pro.php' ) ) {
     $wpdb->query( "DROP TABLE IF EXISTS " . $wpdb->prefix . "aws_index" );

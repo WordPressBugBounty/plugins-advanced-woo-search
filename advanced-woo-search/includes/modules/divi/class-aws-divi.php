@@ -59,6 +59,11 @@ if ( ! class_exists( 'AWS_Divi' ) ) :
                 add_filter( 'et_pb_menu_shortcode_output', array( $this, 'divi_builder_search_module' ) );
                 add_filter( 'et_pb_fullwidth_menu_shortcode_output', array( $this, 'divi_builder_search_module' ) );
 
+                // Divi 5 modules
+                add_filter( 'render_block_divi/search', array( $this, 'divi_builder_search_module' ) );
+                add_filter( 'render_block_divi/menu', array( $this, 'divi_builder_search_module' ) );
+                add_filter( 'render_block_divi/fullwidth-menu', array( $this, 'divi_builder_search_module' ) );
+
             }
 
         }

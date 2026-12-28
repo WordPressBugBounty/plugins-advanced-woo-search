@@ -675,6 +675,11 @@ if ( ! class_exists( 'AWS_Versions' ) ) :
 
             update_option( 'aws_plugin_ver', AWS_VERSION );
 
+            // Save the date when the plugin was first used
+            if ( ! defined( 'DOING_AJAX' ) && ! get_option( 'aws_activation_time' ) ) {
+                update_option( 'aws_activation_time', time(), 'no' );
+            }
+
         }
 
         /**

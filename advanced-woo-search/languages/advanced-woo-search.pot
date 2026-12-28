@@ -1403,3 +1403,72 @@ msgstr ""
 
 msgid "Checkout is powered by FastSpring. It supports major credit and debit cards, PayPal, and a variety of other mainstream payment methods, so there’s plenty to pick from."
 msgstr ""
+
+msgid "View Advanced Woo Search documentation"
+msgstr ""
+
+msgid "Docs"
+msgstr ""
+
+msgid "Rate the plugin"
+msgstr ""
+
+#. translators: %s: plugin name
+#, php-format
+msgid "Love %s?"
+msgstr ""
+
+#. translators: %s: five stars
+#, php-format
+msgid "Please rate us %s on WordPress.org!"
+msgstr ""
+
+#. translators: 1: plugin name, 2: period of time, e.g. "3 months"
+#, php-format
+msgid "Hi! You have been using %1$s for over %2$s now, awesome!"
+msgstr ""
+
+msgid "If you have a moment, please consider leaving a review on WordPress.org. It helps other store owners find the plugin and helps us keep improving it."
+msgstr ""
+
+#. translators: 1: opening link tag, 2: closing link tag
+#, php-format
+msgid "If you have any questions or feedback, send us a %1$smessage%2$s."
+msgstr ""
+
+msgid "Michael, founder of KramaKit"
+msgstr ""
+
+msgid "Leave a review"
+msgstr ""
+
+msgid "Maybe later"
+msgstr ""
+
+msgid "Don't show again"
+msgstr ""
+
+#. translators: %s: number of years
+#, php-format
+msgid "%s year"
+msgstr ""
+
+#. translators: %s: number of years
+#, php-format
+msgid "%s years"
+msgstr ""
+
+#. translators: %s: number of months
+#, php-format
+msgid "%s month"
+msgstr ""
+
+#. translators: %s: number of months
+#, php-format
+msgid "%s months"
+msgstr ""
+
+#. translators: %s: number of weeks
+#, php-format
+msgid "%s weeks"
+msgstr ""

@@ -5,7 +5,7 @@ Tags: woocommerce, search, product search, woocommerce search, live search
 Requires at least: 4.0
 Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 3.76
+Stable tag: 3.77
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -287,6 +287,13 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 [View full changelog](https://kramakit.com/guide/free-version/?utm_source=wp-repo&utm_medium=listing&utm_campaign=aws-repo)
 
+= 3.77 ( 2026-12-28 ) =
+* Add - Review request notice
+* Update - Tested with WC 11.4
+* Update - Add review link to admin pages footer
+* Update - Plugins page links
+* Update - Divi 5 support
+
 = 3.76 ( 2026-12-15 ) =
 * Update - Admin page notices
 * Fix - Registration of ajax search action hooks
@@ -476,6 +483,3 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 * Add - New option to highlight search terms inside results page
 * Update - Settings page text
 * Fix - Bug with search words highlight
-
-= 3.33 ( 2025-05-12 ) =
-* Add - Integration for Customify theme
